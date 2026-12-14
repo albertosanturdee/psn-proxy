@@ -60,6 +60,12 @@ export default {
       const r = await fetch(target, { headers: { Authorization: req.headers.get("Authorization") || "" } });
       return new Response(await r.text(), { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
     }
+    // Tiempo de juego (lista de juegos jugados), solo lectura
+    if (url.pathname.startsWith("/gamelist/") && req.method === "GET") {
+      const target = "https://m.np.playstation.com/api/gamelist/v2/" + url.pathname.slice(10) + url.search;
+      const r = await fetch(target, { headers: { Authorization: req.headers.get("Authorization") || "" } });
+      return new Response(await r.text(), { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
+    }
     return json({ error: "ruta" }, 404);
   },
 };
